@@ -4,17 +4,13 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.compose.foundation.background
-import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
@@ -43,12 +39,12 @@ class MainActivity : ComponentActivity(){
                     surface = Color.White
                 )
             ) {
-                PantallaRecordatorios()
+                AppNavigation() //PantallaRecordatorios()
             }
         }
     }
 }
-
+/*
 @Composable
 fun PantallaRecordatorios(){
     val recordatorios = ReminderData.recordatorios
@@ -115,12 +111,12 @@ fun PantallaRecordatorios(){
                     items = recordatorios,
                     key = {it.id}
                 ){recordatorio->
-                    RecordatorioCard(recordatorio)
+                    RecordatorioCard(recordatorio,)
                 }
             }
         }
     }
-}
+}*/
 
 @Composable
 fun ResumenCard(
@@ -159,7 +155,11 @@ fun ResumenCard(
     }
 }
 @Composable
-fun RecordatorioCard(recordatorio: Recordatorio){
+fun RecordatorioCard(
+    recordatorio: Recordatorio,
+    onClick: (() -> Unit)? = null,//Se agrega onClick para que se pueda ver el detalle
+    modifier: Modifier = Modifier
+){
     val estilo = ReminderData.estiloCategoria[recordatorio.categoria]
     val colorCategoria = estilo?.second
         ?: MaterialTheme.colorScheme.primary
@@ -171,7 +171,12 @@ fun RecordatorioCard(recordatorio: Recordatorio){
     }
 
     Card(
-        modifier = Modifier.fillMaxWidth(),
+        //onClick = onClick,//se pasa onClick a la tarjeta para q al hacer clic ingrese a detalles
+        modifier = modifier
+            .fillMaxWidth()
+            .clickable(enabled = onClick!=null){
+                onClick?.invoke()
+            },
         shape = RoundedCornerShape(16.dp),
         colors = CardDefaults.cardColors(
             containerColor = Color.White

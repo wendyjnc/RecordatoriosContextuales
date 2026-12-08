@@ -1,6 +1,6 @@
 package com.example.recordatorioscontextuales
 
-import android.R
+
 import java.time.LocalDateTime
 
 //Categorias posibles de un recordatorio
@@ -9,6 +9,13 @@ sealed class Categoria(val etiqueta:String){
     object Trabajo : Categoria("Trabajo")
     object Salud : Categoria("Salud")
     object Estudios : Categoria("Estudios")
+
+    //Se agrega la propiedad Categoria.opciones que se usa en DropdownMenu al crear
+    companion object {
+        val opciones: List<Categoria> by lazy {
+            listOf(Personal, Trabajo, Salud, Estudios)
+        }
+    }
 }
 
 //Prioridades disponibles
@@ -16,6 +23,13 @@ sealed class Prioridad(val etiqueta: String, val nivel: Int){
     object Baja : Prioridad("Baja",1)
     object Media : Prioridad("Media",2)
     object  Alta : Prioridad("Alta",3)
+
+    ////Se agrega la propiedad Prioridad.opciones que se usa en DropdownMenu al crear
+    companion object {
+        val opciones: List<Prioridad> by lazy {
+            listOf(Baja, Media, Alta)
+        }
+    }
 }
 
 //Estados de un recordatorio
